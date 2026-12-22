@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html
+  lang="ja"
+  data-lang="ja"
+  data-title-ja="Hermes Morning Brief — 朝のメール要約ブリーフ"
+  data-title-en="Hermes Morning Brief — Daily Gmail Morning Digest"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hermes Morning Brief — 朝のメール要約ブリーフ</title>
+    <meta
+      name="description"
+      content="Hermes Morning Brief reads and summarizes your recent Gmail messages into a clear, concise morning brief so you can start your day informed."
+    />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" id="nav-brand-link">
+          <img
+            src="assets/logo-120.png"
+            alt="Hermes Morning Brief Logo"
+            class="brand-logo"
+            width="36"
+            height="36"
+          />
+          <span class="brand-name">Hermes Morning Brief</span>
+        </a>
+
+        <div class="header-right">
+          <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html" aria-current="page" id="nav-home">
+              <span class="lang-ja">概要</span>
+              <span class="lang-en">Overview</span>
+            </a>
+            <a href="privacy.html" id="nav-privacy">
+              <span class="lang-ja">プライバシーポリシー</span>
+              <span class="lang-en">Privacy Policy</span>
+            </a>
+            <a href="terms.html" id="nav-terms">
+              <span class="lang-ja">利用規約</span>
+              <span class="lang-en">Terms</span>
+            </a>
+          </nav>
+
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button
+              type="button"
+              class="lang-btn"
+              id="btn-lang-ja"
+              data-set-lang="ja"
+              aria-pressed="true"
+            >
+              日本語
+            </button>
+            <button
+              type="button"
+              class="lang-btn"
+              id="btn-lang-en"
+              data-set-lang="en"
+              aria-pressed="false"
+            >
+              EN
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">
+              <span class="lang-ja">GMAIL MORNING BRIEFING</span>
+              <span class="lang-en">GMAIL MORNING BRIEFING</span>
+            </p>
+            <h1 class="hero-title">
+              <span class="lang-ja">
+                毎朝の受信トレイを、<br />数分で把握できるブリーフに。
+              </span>
+              <span class="lang-en">
+                Your morning inbox,<br />distilled into a clear brief.
+              </span>
+            </h1>
+            <p class="hero-lead">
+              <span class="lang-ja">
+                <strong>Hermes Morning Brief</strong> は、ユーザーの許可を得て Gmail の新着メールを読み取り、重要な連絡・対応が必要な要件・お知らせを毎朝コンパクトに要約して届けるアプリケーションです。
+              </span>
+              <span class="lang-en">
+                <strong>Hermes Morning Brief</strong> connects to your Gmail account with your explicit consent, reads recent messages, and delivers a concise morning summary highlighting priority updates and action items.
+              </span>
+            </p>
+            <div class="hero-actions">
+              <a href="#data-usage" class="btn btn-primary" id="cta-data-usage">
+                <span class="lang-ja">Gmail データの利用方針を見る</span>
+                <span class="lang-en">How Gmail Data Is Used</span>
+              </a>
+              <a href="privacy.html" class="btn btn-secondary" id="cta-privacy">
+                <span class="lang-ja">プライバシーポリシー</span>
+                <span class="lang-en">Privacy Policy</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="brief-preview" aria-label="Sample Morning Brief">
+            <div class="brief-preview-header">
+              <div class="brief-preview-brand">
+                <img
+                  src="assets/logo-120.png"
+                  alt=""
+                  width="34"
+                  height="34"
+                />
+                <div>
+                  <div class="brief-preview-title">Hermes Morning Brief</div>
+                  <div class="brief-preview-meta">
+                    <span class="lang-ja">毎朝 07:00 ダイジェスト（サンプル）</span>
+                    <span class="lang-en">07:00 AM Daily Digest (Sample)</span>
+                  </div>
+                </div>
+              </div>
+              <span class="brief-badge">Read-Only</span>
+            </div>
+            <div class="brief-preview-body">
+              <div class="brief-item">
+                <span class="brief-tag">
+                  <span class="lang-ja">要返信・優先</span>
+                  <span class="lang-en">Action Needed</span>
+                </span>
+                <h3>
+                  <span class="lang-ja">定例ミーティングの議題確認（10:00 開始）</span>
+                  <span class="lang-en">Weekly Sync Agenda Review (Starts 10:00)</span>
+                </h3>
+                <p>
+                  <span class="lang-ja">プロジェクト担当より資料リンクが届いています。開始前に確認が必要です。</span>
+                  <span class="lang-en">Project lead shared the slide deck link and requested feedback before 10:00 AM.</span>
+                </p>
+              </div>
+              <div class="brief-item">
+                <span class="brief-tag">
+                  <span class="lang-ja">更新・通知</span>
+                  <span class="lang-en">Updates</span>
+                </span>
+                <h3>
+                  <span class="lang-ja">請求書・領収書の送付通知（2件）</span>
+                  <span class="lang-en">Monthly Billing Statements (2 messages)</span>
+                </h3>
+                <p>
+                  <span class="lang-ja">クラウドサービスおよび定期購読の利用明細が確定しました。</span>
+                  <span class="lang-en">Cloud infrastructure and subscription invoices were issued overnight.</span>
+                </p>
+              </div>
+              <div class="brief-item">
+                <span class="brief-tag">
+                  <span class="lang-ja">ニュースレター要約</span>
+                  <span class="lang-en">Reading Digest</span>
+                </span>
+                <h3>
+                  <span class="lang-ja">技術ニュースレター 3件のハイライト</span>
+                  <span class="lang-en">Highlights from 3 Tech Newsletters</span>
+                </h3>
+                <p>
+                  <span class="lang-ja">重要なリリース情報と注目記事を3行で整理しています。</span>
+                  <span class="lang-en">Key product releases and industry updates summarized in three quick lines.</span>
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="lang-ja">Hermes Morning Brief の主な機能</span>
+              <span class="lang-en">What Hermes Morning Brief Does</span>
+            </h2>
+            <p class="section-subtitle">
+              <span class="lang-ja">
+                大量のメールを1通ずつ開く負担を減らし、朝の限られた時間で必要な情報だけを確実に把握できます。
+              </span>
+              <span class="lang-en">
+                Spend less time sifting through your inbox and focus immediately on the messages that matter each morning.
+              </span>
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="feature-num">01</div>
+              <h3>
+                <span class="lang-ja">新着メールの自動要約</span>
+                <span class="lang-en">Automated Gmail Summarization</span>
+              </h3>
+              <p>
+                <span class="lang-ja">
+                  直近に受信した Gmail メッセージを取得し、件名・送信者・要点をわかりやすい日本語または英語で要約します。
+                </span>
+                <span class="lang-en">
+                  Retrieves recent messages from your Gmail inbox and summarizes subjects, senders, and key takeaways into a structured brief.
+                </span>
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-num">02</div>
+              <h3>
+                <span class="lang-ja">優先度・対応項目の整理</span>
+                <span class="lang-en">Priority &amp; Action Extraction</span>
+              </h3>
+              <p>
+                <span class="lang-ja">
+                  返信が必要なメール、期日のある連絡、重要なお知らせを通常の通知と分けて見やすく分類します。
+                </span>
+                <span class="lang-en">
+                  Separates messages requiring replies or upcoming deadlines from routine notifications and newsletters.
+                </span>
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-num">03</div>
+              <h3>
+                <span class="lang-ja">最小権限での安全な連携</span>
+                <span class="lang-en">Minimal-Permission Access</span>
+              </h3>
+              <p>
+                <span class="lang-ja">
+                  Google OAuth 2.0 を使用し、ブリーフ生成に必要な読み取り権限のみを要求します。連携は Google アカウント設定からいつでも解除できます。
+                </span>
+                <span class="lang-en">
+                  Uses Google OAuth 2.0 to request only the permissions required to generate your brief. You can revoke access at any time from your Google Account settings.
+                </span>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-warm" id="data-usage">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="lang-ja">Google ユーザーデータの取り扱いについて</span>
+              <span class="lang-en">Transparency on Google User Data</span>
+            </h2>
+            <p class="section-subtitle">
+              <span class="lang-ja">
+                Hermes Morning Brief は、ユーザーのプライバシーを最優先に設計されています。
+              </span>
+              <span class="lang-en">
+                Hermes Morning Brief is designed with user privacy and minimal data handling as core principles.
+              </span>
+            </p>
+          </div>
+
+          <div class="trust-grid">
+            <div class="trust-card">
+              <h3>
+                <span class="lang-ja">アクセスするデータと利用目的</span>
+                <span class="lang-en">Data Accessed &amp; Purpose</span>
+              </h3>
+              <ul class="check-list">
+                <li>
+                  <span class="lang-ja">
+                    <strong>Gmail メッセージの読み取り</strong>（<span class="code-pill">gmail.readonly</span>）：新着メールの件名・送信者・本文を取得し、ユーザー本人向けの朝の要約ブリーフを作成するためだけに使用します。
+                  </span>
+                  <span class="lang-en">
+                    <strong>Read-only Gmail access</strong> (<span class="code-pill">gmail.readonly</span>): Used solely to fetch recent email headers and content to generate your personal morning brief.
+                  </span>
+                </li>
+                <li>
+                  <span class="lang-ja">
+                    <strong>基本プロフィール情報</strong>：認証されたユーザーアカウントを識別し、ブリーフを適切に届けるために使用します。
+                  </span>
+                  <span class="lang-en">
+                    <strong>Basic account identity</strong>: Used to identify your authenticated account and deliver your brief accurately.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="trust-card">
+              <h3>
+                <span class="lang-ja">行わないこと</span>
+                <span class="lang-en">What We Never Do</span>
+              </h3>
+              <ul class="check-list">
+                <li>
+                  <span class="lang-ja">
+                    メールの無断送信、削除、または受信トレイの内容の改変は行いません。
+                  </span>
+                  <span class="lang-en">
+                    We never send, delete, or modify emails in your Gmail account without your explicit action.
+                  </span>
+                </li>
+                <li>
+                  <span class="lang-ja">
+                    取得した Gmail データを広告配信や第三者への販売・提供に利用することはありません。
+                  </span>
+                  <span class="lang-en">
+                    We never sell your Gmail data or use it for advertising or marketing profiles.
+                  </span>
+                </li>
+                <li>
+                  <span class="lang-ja">
+                    Google API から取得したデータを汎用的な AI / 機械学習モデルの学習には使用しません。
+                  </span>
+                  <span class="lang-en">
+                    We never use data obtained through Google Workspace APIs to develop, improve, or train generalized AI/ML models.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">
+              <span class="lang-ja">Google API Services User Data Policy（制限付き使用）への準拠</span>
+              <span class="lang-en">Google API Services User Data Policy — Limited Use Disclosure</span>
+            </p>
+            <p>
+              <span class="lang-ja">
+                Hermes Morning Brief による Google API から受け取った情報の使用および他のアプリへの転送は、制限付き使用（Limited Use）の要件を含め、<a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a> に準拠します。詳しくは <a href="privacy.html">プライバシーポリシー</a> をご確認ください。
+              </span>
+              <span class="lang-en">
+                Hermes Morning Brief's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements. See our full <a href="privacy.html">Privacy Policy</a> for details.
+              </span>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <img src="assets/logo-120.png" alt="Hermes Morning Brief" width="32" height="32" />
+            <span class="footer-brand-name">Hermes Morning Brief</span>
+          </div>
+          <div class="footer-links">
+            <a href="index.html">
+              <span class="lang-ja">概要</span>
+              <span class="lang-en">Home</span>
+            </a>
+            <a href="privacy.html">
+              <span class="lang-ja">プライバシーポリシー</span>
+              <span class="lang-en">Privacy Policy</span>
+            </a>
+            <a href="terms.html">
+              <span class="lang-ja">利用規約</span>
+              <span class="lang-en">Terms of Service</span>
+            </a>
+            <a href="https://forms.gle/TVtTopKRpxJp8oWq8" target="_blank" rel="noopener noreferrer">
+              <span class="lang-ja">お問い合わせ</span>
+              <span class="lang-en">Contact</span>
+            </a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Hermes Morning Brief. All rights reserved.</span>
+          <span>
+            <span class="lang-ja">サポート窓口:</span>
+            <span class="lang-en">Support:</span>
+            <a href="https://forms.gle/TVtTopKRpxJp8oWq8" target="_blank" rel="noopener noreferrer">
+              <span class="lang-ja">お問い合わせフォーム</span>
+              <span class="lang-en">Contact Form</span>
+            </a>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
